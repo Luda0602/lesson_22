@@ -1,26 +1,41 @@
-const colorPicker = document.getElementById("colorPicker") as HTMLInputElement;
-const countText = document.getElementById("count") as HTMLSpanElement;
+let count = 0;
 
-let count: number = 0;
+function onLoadColor() {
+  const colorPicker = document.getElementById(
+    "colorPicker",
+  ) as HTMLInputElement;
+  const countText = document.getElementById("count") as HTMLSpanElement;
 
-// Відновлюємо збережений колір
-const savedColor = localStorage.getItem("bgColor");
+  const savedColor = localStorage.getItem("bgColor");
 
-if (savedColor) {
-  document.body.style.backgroundColor = savedColor;
-  colorPicker.value = savedColor;
+  if (savedColor) {
+    document.body.style.backgroundColor = savedColor;
+    colorPicker.value = savedColor;
+  }
+
+  countText.innerText = count.toString();
 }
 
-// Зміна кольору
-colorPicker.addEventListener("input", () => {
+function onColorChange() {
+  const colorPicker = document.getElementById(
+    "colorPicker",
+  ) as HTMLInputElement;
+  const countText = document.getElementById("count") as HTMLSpanElement;
+
   const color = colorPicker.value;
 
   document.body.style.backgroundColor = color;
-
-  // Зберігаємо колір
   localStorage.setItem("bgColor", color);
 
-  // Рахуємо зміни за поточний сеанс
   count++;
-  countText.textContent = count.toString();
-});
+  countText.innerText = count.toString();
+}
+
+window.onload = function () {
+  onLoadColor();
+
+  const colorPicker = document.getElementById(
+    "colorPicker",
+  ) as HTMLInputElement;
+  colorPicker.oninput = onColorChange;
+};

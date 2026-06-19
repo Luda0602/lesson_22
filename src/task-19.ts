@@ -1,40 +1,47 @@
-// Отримуємо список справ із localStorage
-let tasks: string[] = JSON.parse(localStorage.getItem("tasks") || "null");
+let tasks: string[] = [];
 
-// Якщо списку немає — створюємо початковий
-if (!tasks) {
-  tasks = [
-    "Вивчити TypeScript",
-    "Зробити домашнє завдання",
-    "Піти на прогулянку",
-    "Почитати книгу",
-  ];
+function onLoad() {
+  const savedTasks = localStorage.getItem("tasks");
 
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+  if (savedTasks) {
+    tasks = JSON.parse(savedTasks);
+  }
 }
 
-// Кожні 10 секунд показуємо випадкову справу
-setInterval(() => {
-  // Якщо справ не залишилось
-  if (tasks.length === 0) {
-    alert("Усі справи виконані!");
-    return;
-  }
+function onAddTask() {
+  const taskInput = document.getElementById("taskInput") as HTMLInputElement;
 
-  // Випадковий індекс
+  const task = taskInput.value;
+
+  if (!task) return;
+
+  tasks.push(task);
+
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+
+  taskInput.value = "";
+}
+
+function showRandomTask() {
+  if (tasks.length === 0) return;
+
   const randomIndex = Math.floor(Math.random() * tasks.length);
 
-  // Випадкова справа
-  const task = tasks[randomIndex];
+  const isDone = confirm(`Виконати задачу: ${tasks[randomIndex]}?`);
 
-  // Питаємо користувача
-  const isDone = confirm(`Виконати справу: ${task}?`);
-
-  // Якщо натиснули ОК — видаляємо справу
   if (isDone) {
     tasks.splice(randomIndex, 1);
 
-    // Оновлюємо localStorage
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }
-}, 10000);
+}
+
+window.onload = function () {
+  onLoad();
+
+  const addBtn = document.getElementById("addBtn") as HTMLButtonElement;
+
+  addBtn.onclick = onAddTask;
+
+  setInterval(showRandomTask, 10000);
+};

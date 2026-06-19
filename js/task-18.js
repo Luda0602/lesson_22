@@ -1,21 +1,27 @@
 "use strict";
-const colorPicker = document.getElementById("colorPicker");
-const countText = document.getElementById("count");
 let count = 0;
-// Відновлюємо збережений колір
-const savedColor = localStorage.getItem("bgColor");
-if (savedColor) {
-    document.body.style.backgroundColor = savedColor;
-    colorPicker.value = savedColor;
+function onLoadColor() {
+    const colorPicker = document.getElementById("colorPicker");
+    const countText = document.getElementById("count");
+    const savedColor = localStorage.getItem("bgColor");
+    if (savedColor) {
+        document.body.style.backgroundColor = savedColor;
+        colorPicker.value = savedColor;
+    }
+    countText.innerText = count.toString();
 }
-// Зміна кольору
-colorPicker.addEventListener("input", () => {
+function onColorChange() {
+    const colorPicker = document.getElementById("colorPicker");
+    const countText = document.getElementById("count");
     const color = colorPicker.value;
     document.body.style.backgroundColor = color;
-    // Зберігаємо колір
     localStorage.setItem("bgColor", color);
-    // Рахуємо зміни за поточний сеанс
     count++;
-    countText.textContent = count.toString();
-});
+    countText.innerText = count.toString();
+}
+window.onload = function () {
+    onLoadColor();
+    const colorPicker = document.getElementById("colorPicker");
+    colorPicker.oninput = onColorChange;
+};
 //# sourceMappingURL=task-18.js.map
